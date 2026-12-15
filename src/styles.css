@@ -2049,3 +2049,86 @@ code {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ==========================================================================
+   Blog index: search, section chips, and images inside a post.
+   ========================================================================== */
+
+.post-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 18px;
+  margin-bottom: 30px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.post-filter__search {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 260px;
+}
+
+.post-filter__search .label {
+  margin: 0;
+}
+
+.post-filter input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.post-filter input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.post-filter__sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  cursor: pointer;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+}
+
+.chip.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.post-filter__count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.prose--post img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 26px 0;
+  border-radius: 12px;
+}
+
+@media (max-width: 680px) {
+  .post-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

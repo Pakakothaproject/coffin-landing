@@ -75,10 +75,33 @@ for (const p of posts) {
   const url = `https://www.coffinmail.com/blog/${p.slug}`
   if (!locs.includes(url)) bad(`${p.slug}: missing from sitemap.xml`)
   if (!feed.includes(url)) bad(`${p.slug}: missing from feed.xml`)
+  if (!existsSync(join(DIST, 'ai', 'pages', `${p.slug}.md`))) bad(`${p.slug}: missing ai/pages/${p.slug}.md`)
 }
 for (const r of ROUTES) {
   const url = `https://www.coffinmail.com${r.path}`
   if (!locs.includes(url)) bad(`${r.path}: missing from sitemap.xml`)
+}
+
+// The machine-readable index must list every post, and no image may ship
+// without alt text.
+const aiIndexFile = join(DIST, 'ai-index.json')
+if (!existsSync(aiIndexFile)) bad('ai-index.json missing')
+else {
+  const index = JSON.parse(readFileSync(aiIndexFile, 'utf8'))
+  for (const p of posts) {
+    if (!index.pages?.some((e) => e.url.endsWith(`/blog/${p.slug}`))) bad(`${p.slug}: missing from ai-index.json`)
+  }
+}
+for (const p of posts) {
+  const html = readFileSync(join(DIST, 'blog', p.slug, 'index.html'), 'utf8')
+  if (/<img(?![^>]*\balt=)/.test(html)) bad(`${p.slug}: an <img> without alt text`)
+  if (!html.includes(`/og/${p.slug}.png`)) bad(`${p.slug}: share card not declared on the page`)
+  const card = join(ROOT, 'public', 'og', `${p.slug}.png`)
+  if (!existsSync(card)) bad(`${p.slug}: public/og/${p.slug}.png missing (run make-post-og.mjs)`)
+  else {
+    const buf = readFileSync(card)
+    if (buf.readUInt32BE(16) !== 1200 || buf.readUInt32BE(20) !== 630) bad(`${p.slug}: share card is not 1200x630`)
+  }
 }
 
 if (problems.length) {

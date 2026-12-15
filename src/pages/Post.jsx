@@ -33,6 +33,7 @@ export default function Post({ slug }) {
       section: post.section,
       keywords: post.keywords,
       words: post.words,
+      image: `${SITE}/og/${post.slug}.png`,
     },
     breadcrumb: [
       { name: 'CoffinMail', url: SITE },

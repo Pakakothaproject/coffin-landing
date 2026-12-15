@@ -1,9 +1,10 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const POSTS_DIR = join(HERE, '..', 'content', 'posts')
+const PUBLIC_DIR = join(HERE, '..', 'public')
 
 /**
  * A deliberately small frontmatter reader and markdown renderer.
@@ -63,6 +64,8 @@ function inline(s) {
   t = t
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,
+      (_, alt, src) => `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" />`)
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+|mailto:[^)\s]+)\)/g,
       (_, txt, href) => `<a href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${txt}</a>`)
   return t.replace(/\u0000(\d+)\u0000/g, (_, i) => spans[Number(i)])
@@ -235,6 +238,10 @@ export function loadPosts() {
       date: data.date || '2026-01-01',
       section: data.section || 'Notes',
       keywords: data.keywords || [],
+      // `body` is the source markdown, used to emit the machine-readable copy of
+      // each post; `html` is what a person reads.
+      body,
+      draft: String(data.draft ?? '').toLowerCase() === 'true',
       // Computed, not typed. A hand-written reading time is one more number that
       // drifts from the words it describes.
       readTime: Math.max(1, Math.round(words(html) / 220)),
@@ -253,6 +260,17 @@ export function loadPosts() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date) || Number.isNaN(Date.parse(post.date))) bad(`date "${post.date}" is not YYYY-MM-DD`)
     if (!data.section) bad('missing section')
     if (data.readTime && !(Number(data.readTime) > 0)) bad('readTime must be a number of minutes')
+
+    // Images: alt text is not optional, and a local file must exist. A broken
+    // image in a letter about someone's mother is worse than no image.
+    for (const m of body.matchAll(/!\[([^\]]*)\]\(([^)\s]+)\)/g)) {
+      const [, alt, src] = m
+      if (!alt.trim()) bad(`image "${src}" has no alt text`)
+      if (!/^https?:/.test(src) && !existsSync(join(PUBLIC_DIR, src.replace(/^\/+/, '')))) {
+        bad(`image not found: public/${src.replace(/^\/+/, '')}`)
+      }
+    }
+
     return post
   })
 
@@ -260,5 +278,8 @@ export function loadPosts() {
     throw new Error(`content: ${problems.length} problem(s)\n  ${problems.join('\n  ')}`)
   }
 
-  return posts.sort((a, b) => (a.date < b.date ? 1 : -1))
+  const published = posts.filter((p) => !p.draft).sort((a, b) => (a.date < b.date ? 1 : -1))
+  const drafts = posts.length - published.length
+  if (drafts) console.log(`content: ${drafts} draft(s) held back`)
+  return published
 }

@@ -197,12 +197,45 @@ ${HOME_FAQ.map((f) => `- **${f.question}** ${f.answer}`).join('\n')}
 
 ${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}) (${p.date}): ${p.description}`).join('\n')}
 
+Each article also has a Markdown copy at \`${SITE}/ai/pages/<slug>.md\`, and \`${SITE}/ai-index.json\` lists them all with their dates, sections and keywords.
+
 ## If the company ever stops
 
 Ninety days' notice to every account. Everything stays exportable with no fee and no waiting period. No slot is ever converted into a charge. Remaining terms are refunded automatically. Every message already prepared and addressed is delivered before the service closes.
 `
 
 writeFileSync(join(DIST, 'llms.txt'), llms, 'utf8')
+
+// ---------------------------------------------------------------------------
+// Machine-readable copies. Generated from the same source the pages are, so an
+// answer engine lifts the words a person actually reads instead of a second,
+// hand-maintained copy that drifts.
+// ---------------------------------------------------------------------------
+
+const aiDirPages = join(DIST, 'ai', 'pages')
+if (!existsSync(aiDirPages)) mkdirSync(aiDirPages, { recursive: true })
+for (const p of posts) {
+  const md = `# ${p.title}\n\n> ${p.description}\n\nPublished ${p.date} · ${p.section} · ${SITE}/blog/${p.slug}\n\n---\n\n${p.body.trim()}\n`
+  writeFileSync(join(aiDirPages, `${p.slug}.md`), md, 'utf8')
+}
+writeFileSync(
+  join(DIST, 'ai-index.json'),
+  `${JSON.stringify({
+    site: SITE,
+    generated: today,
+    pages: posts.map((p) => ({
+      title: p.title,
+      url: `${SITE}/blog/${p.slug}`,
+      markdown: `${SITE}/ai/pages/${p.slug}.md`,
+      description: p.description,
+      date: p.date,
+      section: p.section,
+      keywords: p.keywords,
+      words: p.words,
+    })),
+  }, null, 2)}\n`,
+  'utf8',
+)
 const aiDir = join(DIST, '.well-known')
 if (!existsSync(aiDir)) mkdirSync(aiDir, { recursive: true })
 writeFileSync(join(aiDir, 'ai.txt'), llms, 'utf8')

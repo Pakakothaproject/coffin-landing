@@ -22,16 +22,24 @@ Posts are Markdown files in `content/posts/`. Frontmatter is validated at build
 time (`title`, `description`, `slug`, `date`, `section`, `keywords`); a missing
 or duplicated field fails the build rather than publishing a broken page.
 
+- `draft: true` holds a post back from the site, sitemap and feed.
+- Images use `![alt](/image.png)`. Alt text is required and the file must exist in
+  `public/`, or the build fails.
+- Share cards are rendered per post with `node make-post-og.mjs` (needs Chrome);
+  the build checks that `public/og/<slug>.png` exists and is 1200x630.
+
 `npm run build` also emits:
 
 - `dist/blog/<slug>/index.html` — the prerendered post
 - `dist/feed.xml` — RSS 2.0, all posts, newest first
 - `dist/sitemap.xml` — every route and every post
-- `dist/llms.txt` and `.well-known/ai.txt` — the plain-text brief for answer engines
+- `dist/ai/pages/<slug>.md` and `dist/ai-index.json` — the same words for answer engines
+- `dist/llms.txt` and `.well-known/ai.txt` — the plain-text brief
+- `dist/_redirects` — clean URLs served as 200 rewrites, not redirects
 
 `scripts/check-blog.mjs` is the gate: it parses every JSON-LD block, checks the
-title and description lengths, the word count, mojibake, and that the sitemap and
-feed agree with the posts in both directions.
+title and description lengths, the word count, mojibake, alt text, share cards,
+and that the sitemap, feed and AI index agree with the posts in both directions.
 
 ## Layout
 
