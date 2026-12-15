@@ -1,25 +1,26 @@
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import Layout from './Layout.jsx'
-import Home from './pages/Home.jsx'
-import Features from './pages/Features.jsx'
-import Pricing from './pages/Pricing.jsx'
-import Privacy from './pages/Privacy.jsx'
-import Terms from './pages/Terms.jsx'
-import NotFound from './pages/NotFound.jsx'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import App from './App.jsx'
 import './styles.css'
 
-createRoot(document.getElementById('root')).render(
+/**
+ * The client mount. The HTML already contains the rendered markup — the
+ * prerenderer put it there — so this hydrates rather than re-renders.
+ *
+ * `hydrateRoot` over `createRoot` is not a preference. With `createRoot` React
+ * throws away the server HTML and rebuilds the DOM, which is correct output and
+ * a wasted paint: the reader watches the page blank and rebuild. Hydration
+ * reuses what the HTML already has.
+ */
+const el = document.getElementById('root')
+const tree = (
   <BrowserRouter>
-    <Layout>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/features" element={<Features />} />
-        <Route path="/pricing" element={<Pricing />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/terms" element={<Terms />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Layout>
-  </BrowserRouter>,
+    <App />
+  </BrowserRouter>
 )
+
+if (el.hasChildNodes()) {
+  hydrateRoot(el, tree)
+} else {
+  createRoot(el).render(tree)
+}

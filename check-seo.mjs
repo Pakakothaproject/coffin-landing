@@ -9,13 +9,26 @@
  */
 import puppeteer from 'puppeteer-core'
 import { readFileSync } from 'node:fs'
+import { ROUTES as ALL_ROUTES } from './src/routes.js'
+import { posts } from './src/content.generated.js'
 
 // vite preview binds the IPv6 loopback only, and Node's fetch and Chrome both
 // disagree about which of localhost's two addresses to use — so a check pointed
 // at "localhost" reports four missing files while the page plainly loaded. Ask
 // for the address the server is actually on.
 const BASE = (process.argv[2] || 'http://localhost:4174').replace('//localhost', '//[::1]')
-const ROUTES = ['/', '/features', '/pricing', '/privacy', '/terms']
+
+// Read from the route registry rather than a local copy. This list used to be
+// hardcoded here and separately in check-schema.mjs, which meant every page
+// added since was silently unchecked — the worst possible failure for a
+// checker, because it looks like coverage. `/404` is excluded deliberately: it
+// is noindex and legitimately under the 300-word floor.
+const ROUTES = [
+  ...ALL_ROUTES.map((r) => r.path),
+  // Every post is a page, so every post gets checked. The hardcoded list this
+  // replaced reported "nothing blocking" while four articles were never opened.
+  ...posts.map((p) => `/blog/${p.slug}`),
+]
 
 // Google's own guidance: title ~50-60 chars, description ~150-160.
 const TITLE_MIN = 30

@@ -133,6 +133,20 @@ export default function Pricing() {
               What you get
             </Link>
           </p>
+          {/* The merchant-of-record disclosure has to sit next to the price and
+              next to the buy action, not only in the terms. Merchant Terms §3.7
+              lets it live in the terms, the FAQ or the checkout flow; a buyer
+              deciding on this page has not read either of the first two yet. */}
+          <p className="fine fine--pay">
+            Payments are processed by{' '}
+            <a href="https://creem.io" rel="noopener">
+              Creem
+            </a>{' '}
+            as the merchant of record. Creem is the legal seller on the transaction, issues your
+            invoice, and handles any VAT or sales tax — so your card details never reach us. Tax
+            is worked out at checkout from your billing address. Read this in our{' '}
+            <Link to="/terms">terms</Link>.
+          </p>
         </div>
       </section>
 

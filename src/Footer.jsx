@@ -1,12 +1,21 @@
 import { Link } from 'react-router-dom'
 import VideoScene from './VideoScene.jsx'
 
+// Grouped, because a flat dot-separated line of ten links is a wall. Two rows:
+// the product, then the things you read before buying.
 const LINKS = [
-  { label: 'How it works', to: '/features' },
-  { label: 'Pricing', to: '/pricing' },
-  { label: 'The app', href: 'https://app.coffinmail.com' },
-  { label: 'Privacy', to: '/privacy' },
-  { label: 'Terms', to: '/terms' },
+  { to: '/features', label: 'How it works' },
+  { to: '/pricing', label: 'Pricing' },
+  { to: '/security', label: 'Security' },
+  { to: '/refunds', label: 'Refunds' },
+  { to: '/blog', label: 'Writing' },
+  { to: '/faq', label: 'Questions' },
+  { to: '/contact', label: 'Contact' },
+]
+
+const LEGAL = [
+  { to: '/privacy', label: 'Privacy' },
+  { to: '/terms', label: 'Terms' },
 ]
 
 export default function Footer() {
@@ -36,18 +45,38 @@ export default function Footer() {
         </p>
 
         <nav className="footer__nav" aria-label="Footer">
-          <ul>
+          <ul className="footer__row">
             {LINKS.map((l) => (
-              <li key={l.label}>
-                {l.href ? (
-                  <a href={l.href}>{l.label}</a>
-                ) : (
-                  <Link to={l.to}>{l.label}</Link>
-                )}
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
               </li>
             ))}
           </ul>
+          <ul className="footer__row footer__row--legal">
+            <li>
+              <a href="mailto:support@coffinmail.com">support@coffinmail.com</a>
+            </li>
+            {LEGAL.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+            <li>
+              <a href="/feed.xml" type="application/rss+xml">RSS</a>
+            </li>
+            <li>
+              <a href="https://app.coffinmail.com">The app</a>
+            </li>
+          </ul>
         </nav>
+
+        <p className="footer__pay">
+          Payments are processed by{' '}
+          <a href="https://creem.io" rel="noopener">
+            Creem
+          </a>{' '}
+          as merchant of record.
+        </p>
 
         <p className="footer__copy">
           &copy; <span id="year">2026</span> CoffinMail

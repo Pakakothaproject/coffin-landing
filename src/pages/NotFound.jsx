@@ -2,12 +2,10 @@ import { Link } from 'react-router-dom'
 import { useSeo } from '../Seo.jsx'
 
 export default function NotFound() {
-  // noindex: this route answers every unknown URL, and the SPA fallback returns
-  // HTTP 200 for all of them. Without this, the entire URL space — every typo,
-  // every tracking-tag variant — is an indexable soft 404.
   useSeo({
-    title: 'Page not found — CoffinMail',
-    description: 'That page does not exist. How it works, the pricing and the policies are all still here.',
+    title: 'Page not found — CoffinMail is a dead man’s switch',
+    description:
+      'That address does not lead anywhere. Find how CoffinMail works, what it costs, or start writing your letters now.',
     path: '/404',
     noindex: true,
   })
@@ -17,10 +15,13 @@ export default function NotFound() {
       <div className="wrap">
         <p className="kicker">404</p>
         <h1 className="h1">Nothing on this rung</h1>
-        <p className="lede">That address does not exist. Everything real is three links away.</p>
+        <p className="lede">
+          That address does not lead anywhere. The pages that do are below, and everything else is
+          one tap from the <Link to="/blog">writing</Link>.
+        </p>
         <p className="acts">
           <Link className="btn btn--solid" to="/">
-            Back to the start
+            Home
           </Link>
           <Link className="btn" to="/features">
             How it works
