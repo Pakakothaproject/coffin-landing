@@ -207,6 +207,13 @@ const aiDir = join(DIST, '.well-known')
 if (!existsSync(aiDir)) mkdirSync(aiDir, { recursive: true })
 writeFileSync(join(aiDir, 'ai.txt'), llms, 'utf8')
 
+// Cloudflare Pages answers an unmatched path with /404.html when it exists.
+// Our noindex 404 page is rendered at /404/, so give Pages the copy it looks for
+// instead of its unbranded default.
+if (existsSync(join(DIST, '404', 'index.html'))) {
+  writeFileSync(join(DIST, '404.html'), readFileSync(join(DIST, '404', 'index.html'), 'utf8'))
+}
+
 // ---------------------------------------------------------------------------
 // feed.xml — the one discovery surface a blog still needs that a sitemap does
 // not give. Generated from the same posts array as every page above.
