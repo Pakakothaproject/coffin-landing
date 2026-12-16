@@ -88,6 +88,16 @@ export default function Blog() {
           <div className="posts" id="post-list">
             {shown.map((p) => (
               <article className="post" key={p.slug}>
+                <Link className="post__thumb" to={`/blog/${p.slug}`} tabIndex={-1} aria-hidden="true">
+                  <img
+                    src={`/images/blog/${p.slug}-cover.webp`}
+                    alt=""
+                    width="1200"
+                    height="630"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <p className="post__meta">
                   <span className="post__section">{p.section}</span>
                   <time dateTime={p.date}>{fmt(p.date)}</time>

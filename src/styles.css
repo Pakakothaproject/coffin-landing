@@ -1774,6 +1774,28 @@ code {
   box-shadow: var(--whisper);
 }
 
+.post__thumb {
+  display: block;
+  margin: -24px -24px 18px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 4px 4px 0 0;
+  aspect-ratio: 1200 / 630;
+  background: var(--chip);
+}
+
+.post__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.post:hover .post__thumb img {
+  transform: scale(1.03);
+}
+
 .post__meta {
   display: flex;
   flex-wrap: wrap;
