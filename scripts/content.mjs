@@ -66,7 +66,7 @@ function inline(s) {
     .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
     .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,
       (_, alt, src) => `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" />`)
-    .replace(/\[([^\]]+)\]\((https?:[^)\s]+|mailto:[^)\s]+)\)/g,
+    .replace(/\[([^\]]+)\]\(((?:https?:[^)\s]+)|(?:mailto:[^)\s]+)|(?:\/[A-Za-z0-9#/?=&._-]*))\)/g,
       (_, txt, href) => `<a href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${txt}</a>`)
   return t.replace(/\u0000(\d+)\u0000/g, (_, i) => spans[Number(i)])
 }
