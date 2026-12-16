@@ -4,6 +4,9 @@ description: Google Inactive Account Manager, Apple's Legacy Contact, and why a 
 slug: google-will-not-hand-over-your-account
 date: 2026-09-16
 section: Comparisons
+author: CoffinMail Editorial
+legacy: true
+imagePrompt: a tied bundle of old cream envelopes beside a closed dark laptop in shadow on a bare wooden desk, one envelope slightly open, Krea 2, muted sage and paper palette
 keywords:
   - google inactive account manager
   - apple legacy contact
@@ -11,6 +14,8 @@ keywords:
   - what to do with google account after death
 readTime: 6
 ---
+
+![A tied bundle of old cream envelopes beside a closed dark laptop on a wooden desk](/images/blog/google-will-not-hand-over-your-account-cover.webp)
 
 Every few months a well-meaning person asks the same question in the same way: **"doesn't Google already do this?"**
 

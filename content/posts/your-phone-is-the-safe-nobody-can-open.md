@@ -4,12 +4,17 @@ description: Photos, passkeys, two-factor codes and the bank in your pocket. The
 slug: your-phone-is-the-safe-nobody-can-open
 date: 2026-12-14
 section: Practicalities
+author: CoffinMail Editorial
+legacy: true
+imagePrompt: a smartphone lying face down beside a small brass key and a sealed cream envelope on a wooden desk, a locked wooden drawer in soft focus behind, Krea 2, muted sage and paper palette
 keywords:
   - phone passcode after death
   - iphone legacy contact
   - passkeys after death
   - two factor codes after death
 ---
+
+![A smartphone lying face down beside a brass key and a sealed envelope on a desk](/images/blog/your-phone-is-the-safe-nobody-can-open-cover.webp)
 
 A house, a car and a savings account get a line in a will. The phone gets a passcode that nobody knows.
 

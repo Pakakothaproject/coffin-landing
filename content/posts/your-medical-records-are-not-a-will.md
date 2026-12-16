@@ -4,12 +4,17 @@ description: Hospitals, insurers and relatives each hold a different piece. What
 slug: your-medical-records-are-not-a-will
 date: 2026-12-08
 section: Letters
+author: CoffinMail Editorial
+legacy: true
+imagePrompt: a plain manila folder tied with string resting on a wooden bench beside folded reading glasses and a glass of water, early morning light through blinds, Krea 2, muted sage and paper palette
 keywords:
   - medical records after death
   - health information family
   - hospital records next of kin
   - what my family should know
 ---
+
+![A string-tied manila folder on a bench beside reading glasses and a glass of water](/images/blog/your-medical-records-are-not-a-will-cover.webp)
 
 It is two in the morning in a hospital corridor, and the person who has just arrived with a bag of your clothes is being asked questions they cannot answer.
 

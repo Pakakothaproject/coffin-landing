@@ -237,11 +237,14 @@ export function loadPosts() {
       description: data.description || '',
       date: data.date || '2026-01-01',
       section: data.section || 'Notes',
+      author: data.author || '',
+      imagePrompt: data.imagePrompt || '',
       keywords: data.keywords || [],
       // `body` is the source markdown, used to emit the machine-readable copy of
       // each post; `html` is what a person reads.
       body,
       draft: String(data.draft ?? '').toLowerCase() === 'true',
+      legacy: String(data.legacy ?? '').toLowerCase() === 'true',
       // Computed, not typed. A hand-written reading time is one more number that
       // drifts from the words it describes.
       readTime: Math.max(1, Math.round(words(html) / 220)),
@@ -259,6 +262,7 @@ export function loadPosts() {
     seen.add(slug)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date) || Number.isNaN(Date.parse(post.date))) bad(`date "${post.date}" is not YYYY-MM-DD`)
     if (!data.section) bad('missing section')
+    if (!data.author || data.author.length < 3) bad('missing author')
     if (data.readTime && !(Number(data.readTime) > 0)) bad('readTime must be a number of minutes')
 
     // Images: alt text is not optional, and a local file must exist. A broken

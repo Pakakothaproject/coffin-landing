@@ -169,7 +169,9 @@ export function buildHead({
       headline: article.headline,
       description,
       image: { '@id': `${url}#primaryimage` },
-      author: { '@id': `${SITE}/#organization` },
+      author: article.author
+        ? { '@type': 'Person', name: article.author }
+        : { '@id': `${SITE}/#organization` },
       publisher: { '@id': `${SITE}/#organization` },
       datePublished: article.published,
       dateModified: article.modified || article.published,

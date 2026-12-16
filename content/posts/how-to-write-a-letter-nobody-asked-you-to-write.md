@@ -4,6 +4,9 @@ description: Most people have a letter in them they have never sent. On starting
 slug: how-to-write-a-letter-nobody-asked-you-to-write
 date: 2026-09-09
 section: Letters
+author: CoffinMail Editorial
+legacy: true
+imagePrompt: a blank cream envelope with a pressed fern and two fountain pens on a bare wooden desk, soft window light, Krea 2, muted sage and paper palette
 keywords:
   - how to write a goodbye letter
   - writing an apology letter
@@ -11,6 +14,8 @@ keywords:
   - how to start a letter
 readTime: 6
 ---
+
+![A pressed fern on a cream envelope with two fountain pens on a wooden desk](/images/blog/how-to-write-a-letter-nobody-asked-you-to-write-cover.webp)
 
 There is almost certainly a letter in you that you have never written. Not a eulogy — one you would send. An apology, an explanation, a thank-you, or a goodbye that has never found the right moment.
 

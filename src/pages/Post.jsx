@@ -33,6 +33,7 @@ export default function Post({ slug }) {
       section: post.section,
       keywords: post.keywords,
       words: post.words,
+      author: post.author,
       image: `${SITE}/og/${post.slug}.png`,
     },
     breadcrumb: [
@@ -78,6 +79,7 @@ export default function Post({ slug }) {
             Writing
           </Link>
           <span className="post__section">{post.section}</span>
+          {post.author && <span className="post__byline">{post.author}</span>}
           <time dateTime={post.date}>{fmt(post.date)}</time>
           <span className="post__read">{post.readTime} min read</span>
         </p>

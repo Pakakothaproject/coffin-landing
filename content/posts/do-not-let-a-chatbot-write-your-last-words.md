@@ -4,12 +4,17 @@ description: A model can produce a convincing goodbye in seconds. That is exactl
 slug: do-not-let-a-chatbot-write-your-last-words
 date: 2026-12-16
 section: Letters
+author: CoffinMail Editorial
+legacy: true
+imagePrompt: a vintage typewriter half-covered by a plain cream linen cloth, a sealed cream envelope in front of it on a wooden desk, Krea 2, muted sage and paper palette
 keywords:
   - AI written eulogy
   - chatgpt goodbye letter
   - ai last words
   - writing your own last letter
 ---
+
+![A vintage typewriter half-covered by a linen cloth with a sealed envelope in front](/images/blog/do-not-let-a-chatbot-write-your-last-words-cover.webp)
 
 Ask a language model for "a last letter to my family" and it will give you one in four seconds. It will be grammatical. It will be warm. It will mention the stars, the journey, how proud it is of you, and how the light will keep on shining.
 

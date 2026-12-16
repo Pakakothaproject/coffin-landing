@@ -4,6 +4,9 @@ description: A dead man's switch has an unusual problem: the thing that makes it
 slug: the-part-nobody-warns-you-about-keeping-it-alive
 date: 2026-09-23
 section: How it works
+author: CoffinMail Editorial
+legacy: true
+imagePrompt: a paper wall calendar hanging above a wooden windowsill with a small brass key on a nail and a single white teacup in morning light, Krea 2, muted sage and paper palette
 keywords:
   - dead man's switch monthly check in
   - how often should I check in
@@ -11,6 +14,8 @@ keywords:
   - forgetting a dead man's switch
 readTime: 5
 ---
+
+![A wall calendar with a brass key hanging from a nail beside a white teacup on a windowsill](/images/blog/the-part-nobody-warns-you-about-keeping-it-alive-cover.webp)
 
 Every digital legacy product has the same failure mode, and almost none of them talk about it in public.
 

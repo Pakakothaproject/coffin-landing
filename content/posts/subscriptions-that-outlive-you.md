@@ -4,12 +4,17 @@ description: Storage, streaming, insurance and the card that keeps paying. What 
 slug: subscriptions-that-outlive-you
 date: 2026-12-11
 section: Practicalities
+author: CoffinMail Editorial
+legacy: true
+imagePrompt: a stack of cream paper envelopes fanned like bills beside a small brass table bell and dried olive leaves on a dark wooden desk, Krea 2, muted sage and paper palette
 keywords:
   - cancel subscriptions after death
   - recurring payments after death
   - digital estate subscriptions
   - bank account after death
 ---
+
+![A fanned stack of cream envelopes beside a brass table bell and dried leaves](/images/blog/subscriptions-that-outlive-you-cover.webp)
 
 A subscription does not know you have died. It only knows the card still works.
 

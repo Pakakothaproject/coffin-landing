@@ -1,32 +1,33 @@
 {
-  "name": "coffinmail-www",
-  "private": true,
-  "type": "module",
-  "description": "www.coffinmail.com - marketing site with prerendered pages and a Markdown blog",
-  "scripts": {
-    "gen:content": "node scripts/gen-content.mjs",
-    "dev": "npm run gen:content && vite",
-    "build": "npm run gen:content && vite build && node scripts/prerender.mjs && node scripts/check-blog.mjs",
-    "preview": "node scripts/serve.mjs",
-    "preview:vite": "vite preview",
-    "check:seo": "node check-seo.mjs",
-    "check:schema": "node check-schema.mjs",
-    "check:price": "node check-price.mjs",
-    "test:trial": "node scripts/test-trial-coercion.mjs",
-    "check:creem": "node check-creem.mjs",
-    "check:creem:live": "node check-creem.mjs --live",
-    "check:blog": "node scripts/check-blog.mjs",
-    "check": "npm run check:price && npm run check:schema && npm run test:trial && npm run check:creem && npm run check:blog && npm run check:seo"
-  },
-  "dependencies": {
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "react-router-dom": "^7.18.4",
-    "react-router": "^7.18.4"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^6.1.1",
-    "vite": "^8.3.1",
-    "puppeteer-core": "^25.12.0"
-  }
+    "name":  "coffinmail-www",
+    "private":  true,
+    "type":  "module",
+    "description":  "www.coffinmail.com - marketing site with prerendered pages and a Markdown blog",
+    "scripts":  {
+                    "gen:content":  "node scripts/gen-content.mjs",
+                    "dev":  "npm run gen:content \u0026\u0026 vite",
+                    "build":  "npm run gen:content \u0026\u0026 vite build \u0026\u0026 node scripts/prerender.mjs \u0026\u0026 node scripts/check-blog.mjs \u0026\u0026 node scripts/score-blog.mjs",
+                    "preview":  "node scripts/serve.mjs",
+                    "preview:vite":  "vite preview",
+                    "check:seo":  "node check-seo.mjs",
+                    "check:schema":  "node check-schema.mjs",
+                    "check:price":  "node check-price.mjs",
+                    "test:trial":  "node scripts/test-trial-coercion.mjs",
+                    "check:creem":  "node check-creem.mjs",
+                    "check:creem:live":  "node check-creem.mjs --live",
+                    "check:blog":  "node scripts/check-blog.mjs",
+                    "check":  "npm run check:price \u0026\u0026 npm run check:schema \u0026\u0026 npm run test:trial \u0026\u0026 npm run check:creem \u0026\u0026 npm run check:blog \u0026\u0026 npm run check:score \u0026\u0026 npm run check:seo",
+                    "check:score":  "node scripts/score-blog.mjs"
+                },
+    "dependencies":  {
+                         "react":  "^19.3.0",
+                         "react-dom":  "^19.3.0",
+                         "react-router-dom":  "^7.18.4",
+                         "react-router":  "^7.18.4"
+                     },
+    "devDependencies":  {
+                            "@vitejs/plugin-react":  "^6.1.1",
+                            "vite":  "^8.3.1",
+                            "puppeteer-core":  "^25.12.0"
+                        }
 }

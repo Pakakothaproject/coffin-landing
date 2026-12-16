@@ -4,6 +4,9 @@ description: Most people lose their accounts, not their belongings. What the law
 slug: what-happens-to-your-accounts-when-you-die
 date: 2026-09-02
 section: Practicalities
+author: CoffinMail Editorial
+legacy: true
+imagePrompt: a wooden archive box of index cards, a ring of old brass keys and a leather passbook beside a wax-sealed cream envelope on a dark wooden desk, Krea 2, muted sage and paper palette
 keywords:
   - digital estate
   - what happens to my email when I die
@@ -11,6 +14,8 @@ keywords:
   - RUFADAA
 readTime: 7
 ---
+
+![An archive box of index cards, a ring of brass keys and a wax-sealed envelope on a dark desk](/images/blog/what-happens-to-your-accounts-when-you-die-cover.webp)
 
 There is a number that gets quoted about digital inheritance in the UK and US, and it is somewhere near **48% of adults have no instructions at all** for what should happen to their digital accounts and files. The other half have some kind of idea. What almost nobody has is the specific list.
 

@@ -2132,3 +2132,7 @@ code {
     align-items: stretch;
   }
 }
+
+.post__byline {
+  color: var(--muted);
+}

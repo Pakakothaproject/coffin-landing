@@ -4,12 +4,17 @@ description: Living alone, estranged or simply far from family. A last-letter se
 slug: if-nobody-would-notice-you-were-gone
 date: 2026-12-04
 section: Letters
+author: CoffinMail Editorial
+legacy: true
+imagePrompt: a single lit window in a dark row of terraced houses at dusk seen from across a quiet street, a lone bicycle leaning on the pavement, warm lamp light inside, Krea 2, muted sage and paper palette
 keywords:
   - dead mans switch alone
   - no next of kin
   - chosen family letter
   - living alone after death
 ---
+
+![A single lit window in a dark row of terraced houses at dusk with a bicycle on the pavement](/images/blog/if-nobody-would-notice-you-were-gone-cover.webp)
 
 The advertisement for every last-letter service shows the same photograph: a spouse, two children, a dog, a house with a door on it. The people who actually need a dead man's switch look more varied than that.
 
